@@ -644,7 +644,7 @@ namespace
         using namespace cv::cuda::device::match_template;
 
         const int cn = src.channels();
-        CV_Assert(templ.size() == src.size() && templ.channels() == cn && src.depth() == CV_32F);
+        CV_Assert(templ.cols <= src.cols && templ.rows <= src.rows && templ.channels() == cn && src.depth() == CV_32F);
         const Size outSize(src.cols - templ.cols + 1, src.rows - templ.rows + 1);
         if (dst.size() != outSize || dst.type() != CV_32FC1)
             dst.create(outSize, CV_32FC1);
@@ -678,7 +678,7 @@ namespace
         using namespace cv::cuda::device::match_template;
 
         const int cn = src.channels();
-        CV_Assert(templ.size() == src.size() && templ.channels() == cn && src.depth() == CV_32F);
+        CV_Assert(templ.cols <= src.cols && templ.rows <= src.rows && templ.channels() == cn && src.depth() == CV_32F);
         const Size outSize(src.cols - templ.cols + 1, src.rows - templ.rows + 1);
         dst.create(outSize, CV_MAKETYPE(CV_32F, cn));
 
